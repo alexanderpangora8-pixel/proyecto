@@ -1,0 +1,202 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f5f7;
+    padding: 30px;
+    color: #333;
+}
+
+.contenedor-principal {
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+}
+
+/* CARDS CON BORDE SUPERIOR Y SOMBRA */
+.card-header, .card-box {
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border-top: 5px solid #d33812; /* Franja naranja superior */
+}
+
+/* HEADER */
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.titulo-header {
+    font-size: 1.6rem;
+    color: #222;
+    font-weight: 700;
+}
+
+.btn-volver {
+    background-color: #5a6268;
+    color: #ffffff;
+    padding: 10px 18px;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    transition: background 0.2s;
+}
+
+.btn-volver:hover {
+    background-color: #464c51;
+}
+
+/* SUBTÍTULOS CON LÍNEA INFERIOR */
+.subtitulo {
+    color: #d33812;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border-bottom: 2px solid #f0a894;
+    padding-bottom: 8px;
+    margin-bottom: 20px;
+}
+
+/* FORMULARIO */
+.form-repartidor {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.form-group label {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: #333;
+}
+
+.form-group input {
+    padding: 10px 12px;
+    border: 1px solid #dcdcdc;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background-color: #fafafa;
+    outline: none;
+}
+
+.form-group input:focus {
+    border-color: #d33812;
+    background-color: #fff;
+}
+
+.btn-guardar {
+    background-color: #d33812;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin-top: 10px;
+    transition: background 0.2s;
+}
+
+.btn-guardar:hover {
+    background-color: #b52c0a;
+}
+
+/* TABLA DE REPARTIDORES */
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+.tabla-repartidores {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.tabla-repartidores thead tr {
+    background-color: #343a40;
+    color: #ffffff;
+    text-align: center;
+}
+
+.tabla-repartidores th {
+    padding: 12px 15px;
+    font-size: 0.95rem;
+    font-weight: 600;
+}
+
+.tabla-repartidores td {
+    padding: 14px 15px;
+    text-align: center;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+}
+
+/* BADGES ESTADO */
+.badge {
+    padding: 5px 12px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+.badge-disponible {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.badge-inactivo {
+    background-color: #fff3cd;
+    color: #856404;
+}
+
+/* BOTÓN ELIMINAR REDONDEADO */
+.btn-eliminar {
+    background-color: #d33812;
+    color: white;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 0.85rem;
+    transition: background 0.2s;
+}
+
+.btn-eliminar:hover {
+    background-color: #b52c0a;
+}
+
+/* ALERTAS DE NOTIFICACIÓN */
+.alerta {
+    padding: 12px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.alerta.exito {
+    background-color: #d4edda;
+    color: #155724;
+    border: 1px solid #c3e6cb;
+}
+
+.alerta.error {
+    background-color: #f8d7da;
+    color: #721c24;
+    border: 1px solid #f5c6cb;
+}

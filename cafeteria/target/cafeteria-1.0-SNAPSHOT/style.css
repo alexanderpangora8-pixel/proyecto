@@ -1,0 +1,152 @@
+/* ===============================================
+   ESTILOS GENERALES Y PALETA DE COLORES (CAFETERÍA)
+   =============================================== */
+:root {
+    --cafe-oscuro: #3E2723;   /* Espresso intenso */
+    --cafe-medio: #5D4037;    /* Café tostado */
+    --caramelo: #D84315;      /* Caramelo/Terracota llamativo */
+    --dorado: #FFB300;        /* Cálido y vibrante */
+    --crema-fondo: #FDFBF7;   /* Crema suave para el fondo */
+    --blanco: #FFFFFF;
+    --texto: #2C2C2C;
+    --borde: #E0D7C6;
+}
+
+body {
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--crema-fondo);
+    color: var(--texto);
+    margin: 0;
+    padding: 30px 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* ===============================================
+   ENCABEZADOS
+   =============================================== */
+h1 {
+    color: var(--cafe-oscuro);
+    font-size: 2.2rem;
+    text-align: center;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+h3 {
+    color: var(--caramelo);
+    border-bottom: 2px solid var(--dorado);
+    padding-bottom: 5px;
+    margin-top: 25px;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+p {
+    text-align: center;
+    color: var(--cafe-medio);
+    margin-bottom: 25px;
+    font-weight: 500;
+}
+
+/* ===============================================
+   CONTENEDOR Y FORMULARIO
+   =============================================== */
+div {
+    box-sizing: border-box;
+}
+
+/* Estilo para el contenedor principal del formulario */
+body > div {
+    background-color: var(--blanco);
+    width: 100%;
+    max-width: 550px;
+    padding: 35px;
+    border-radius: 16px;
+    box-shadow: 0 10px 25px rgba(62, 39, 35, 0.12);
+    border-top: 6px solid var(--caramelo);
+}
+
+form > div {
+    margin-bottom: 15px;
+}
+
+/* ===============================================
+   ETIQUETAS Y CAMPOS DE ENTRADA (INPUTS)
+   =============================================== */
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--cafe-oscuro);
+    font-size: 0.95rem;
+}
+
+.form-control, 
+input[type="text"], 
+input[type="email"], 
+input[type="tel"], 
+input[type="number"], 
+select, 
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--borde);
+    border-radius: 8px;
+    font-size: 1rem;
+    background-color: #FAFAFA;
+    color: var(--texto);
+    transition: all 0.3s ease;
+    box-sizing: border-box;
+}
+
+/* Efecto al hacer clic en un input */
+.form-control:focus, 
+input:focus, 
+select:focus, 
+textarea:focus {
+    outline: none;
+    border-color: var(--caramelo);
+    background-color: var(--blanco);
+    box-shadow: 0 0 8px rgba(216, 67, 21, 0.25);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+/* ===============================================
+   BOTÓN LLAMATIVO DE ENVÍO
+   =============================================== */
+button[type="submit"], 
+input[type="submit"] {
+    width: 100%;
+    background: linear-gradient(135deg, var(--caramelo) 0%, #BF360C 100%);
+    color: var(--blanco);
+    border: none;
+    padding: 15px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    cursor: pointer;
+    margin-top: 20px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(216, 67, 21, 0.3);
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]:hover, 
+input[type="submit"]:hover {
+    background: linear-gradient(135deg, #E64A19 0%, var(--caramelo) 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 15px rgba(216, 67, 21, 0.4);
+}
+
+button[type="submit"]:active, 
+input[type="submit"]:active {
+    transform: translateY(0);
+}

@@ -1,0 +1,302 @@
+/* ==========================================================================
+   Variables de Paleta Cafetería
+   ========================================================================== */
+:root {
+    --cafe-oscuro: #3D2314;       /* Espresso */
+    --cafe-medio: #6F4E37;        /* Café tostado */
+    --cafe-claro: #A67B5B;        /* Capuchino / Caramelo */
+    --crema-fondo: #FDFBF7;       /* Espuma de leche / Fondo principal */
+    --blanco-tarjeta: #FFFFFF;    /* Tarjetas y superficies */
+    --borde-suave: #E8DCC4;       /* Bordes integrados */
+    --texto-oscuro: #2B1E16;      /* Texto principal */
+    --verde-matcha: #4A7C59;      /* Botón de confirmación / Éxito */
+    --rojo-terracota: #C0392B;    /* Botón eliminar / Peligro */
+    --sombra-suave: 0 4px 12px rgba(61, 35, 20, 0.08);
+}
+
+/* ==========================================================================
+   Estilos Generales
+   ========================================================================== */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--crema-fondo);
+    color: var(--texto-oscuro);
+    margin: 0;
+    padding: 30px;
+    line-height: 1.5;
+}
+
+h1 {
+    color: var(--cafe-oscuro);
+    font-size: 2rem;
+    margin: 0 0 5px 0;
+}
+
+h3 {
+    color: var(--cafe-medio);
+    font-size: 1.3rem;
+    border-bottom: 2px solid var(--borde-suave);
+    padding-bottom: 8px;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+p {
+    margin: 0 0 10px 0;
+}
+
+/* ==========================================================================
+   Tarjeta Informativa de Zona
+   ========================================================================== */
+div[style*="background:#fff"] {
+    background-color: var(--blanco-tarjeta) !important;
+    border: 1px solid var(--borde-suave) !important;
+    border-left: 5px solid var(--cafe-claro) !important;
+    box-shadow: var(--sombra-suave);
+}
+
+/* ==========================================================================
+   Catálogo de Productos (Grid)
+   ========================================================================== */
+.menu-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.producto-card {
+    background-color: var(--blanco-tarjeta);
+    border: 1px solid var(--borde-suave);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: var(--sombra-suave);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.producto-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(61, 35, 20, 0.12);
+}
+
+.producto-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.producto-header {
+    padding: 15px 15px 5px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+}
+
+.producto-title {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--cafe-oscuro);
+}
+
+.producto-precio {
+    font-weight: 700;
+    color: var(--cafe-claro);
+    font-size: 1.1rem;
+}
+
+.producto-card form {
+    padding: 10px 15px 15px 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+}
+
+.opciones-producto label {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cafe-medio);
+    display: block;
+    margin-top: 8px;
+    margin-bottom: 3px;
+}
+
+/* Form Controls */
+.form-control-sm {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid var(--borde-suave);
+    border-radius: 8px;
+    background-color: var(--crema-fondo);
+    color: var(--texto-oscuro);
+    box-sizing: border-box;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-control-sm:focus {
+    border-color: var(--cafe-claro);
+}
+
+/* ==========================================================================
+   Sección del Carrito y Totales
+   ========================================================================== */
+.seccion-pago {
+    background-color: var(--blanco-tarjeta);
+    border-radius: 16px;
+    padding: 25px;
+    box-shadow: var(--sombra-suave);
+    border: 1px solid var(--borde-suave);
+}
+
+.tabla-carrito {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.tabla-carrito th {
+    background-color: var(--crema-fondo);
+    color: var(--cafe-oscuro);
+    padding: 12px;
+    text-align: left;
+    font-size: 0.9rem;
+    border-bottom: 2px solid var(--borde-suave);
+}
+
+.tabla-carrito td {
+    padding: 12px;
+    border-bottom: 1px solid var(--borde-suave);
+    font-size: 0.95rem;
+}
+
+.calculadora-totales {
+    background-color: var(--crema-fondo);
+    padding: 15px 20px;
+    border-radius: 12px;
+    max-width: 320px;
+    margin-left: auto;
+    border: 1px solid var(--borde-suave);
+}
+
+.calculadora-totales p {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.calculadora-totales .total-destacado {
+    border-top: 1px dashed var(--cafe-claro);
+    padding-top: 8px;
+    margin-top: 8px;
+    font-weight: 700;
+    font-size: 1.15rem;
+    color: var(--cafe-oscuro);
+}
+
+/* ==========================================================================
+   Botones
+   ========================================================================== */
+.btn-seleccionar {
+    display: inline-block;
+    width: 100%;
+    background-color: var(--cafe-medio);
+    color: #FFFFFF;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    transition: background-color 0.2s, transform 0.1s;
+    margin-top: 10px;
+}
+
+.btn-seleccionar:hover {
+    background-color: var(--cafe-oscuro);
+}
+
+.btn-seleccionar:disabled {
+    background-color: #C5BD84 !important;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.btn-eliminar {
+    display: inline-block;
+    background-color: var(--rojo-terracota);
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 5px 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.btn-eliminar:hover {
+    background-color: #962D22;
+}
+
+/* Botón flotante o auxiliar de navegación en encabezado */
+a.btn-seleccionar {
+    width: auto;
+    margin-top: 0;
+}
+/* ==========================================================================
+   Alineación de Encabezado y Navegación
+   ========================================================================== */
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    margin-bottom: 20px;
+}
+
+.header-title h1 {
+    margin: 0;
+    font-size: 1.8rem;
+}
+
+.header-title p {
+    margin: 5px 0 0 0;
+    color: var(--cafe-medio);
+}
+
+.nav-links {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+/* Ajustes específicos para los botones de navegación superiores */
+.nav-links .btn-seleccionar,
+.nav-links .btn-eliminar {
+    width: auto !important;          /* Impide que se estiren al 100% */
+    display: inline-flex !important;
+    align-items: center;
+    padding: 8px 16px;
+    margin-top: 0;
+    white-space: nowrap;             /* Mantiene el texto en una sola línea */
+    text-decoration: none;
+    font-size: 0.9rem;
+}
+
+/* Tarjeta informativa de zona */
+.card-zona {
+    background-color: var(--blanco-tarjeta);
+    border: 1px solid var(--borde-suave);
+    border-left: 5px solid var(--cafe-claro);
+    padding: 12px 18px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: var(--sombra-suave);
+}
